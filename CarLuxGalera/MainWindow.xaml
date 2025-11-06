@@ -1,0 +1,320 @@
+﻿<Window x:Class="CarLuxGalera.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CarLuxGalera - Sistema de Gestão" 
+        Height="768" 
+        Width="1366"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="#F5F5F5">
+
+    <Window.Resources>
+        <!-- Cores e gradientes -->
+        <LinearGradientBrush x:Key="PrimaryGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#667eea" Offset="0"/>
+            <GradientStop Color="#764ba2" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="CardGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#4facfe" Offset="0"/>
+            <GradientStop Color="#00f2fe" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Estilos -->
+        <Style x:Key="ModernCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="10"/>
+        </Style>
+
+        <Style x:Key="DashboardButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource CardGradient}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="20,15"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="10">
+                            <ContentPresenter x:Name="contentPresenter" 
+                                              Content="{TemplateBinding Content}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Estilo para botão simples -->
+        <Style x:Key="SimpleButton" TargetType="Button">
+            <Setter Property="Background" Value="#20FFFFFF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}">
+                            <ContentPresenter x:Name="contentPresenter" 
+                                              Content="{TemplateBinding Content}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <!-- Header -->
+        <Border Background="{StaticResource PrimaryGradient}" 
+                Height="80" 
+                VerticalAlignment="Top">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Logo e Título -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0">
+                    <TextBlock Text="🚗" FontSize="24" Margin="0,0,10,0"/>
+                    <TextBlock Text="CarLuxGalera" 
+                               FontSize="20" 
+                               FontWeight="Bold" 
+                               Foreground="White"/>
+                </StackPanel>
+
+                <!-- Título Central -->
+                <TextBlock Grid.Column="1" 
+                           Text="Dashboard Principal" 
+                           FontSize="18" 
+                           FontWeight="SemiBold" 
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+
+                <!-- Usuário e Logout -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0">
+                    <TextBlock Text="Administrador" 
+                               FontSize="14" 
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="0,0,15,0"/>
+                    <Button Content="Sair" 
+                            Style="{StaticResource SimpleButton}"
+                            Click="BtnLogout_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Conteúdo Principal -->
+        <ScrollViewer Margin="0,80,0,0" VerticalScrollBarVisibility="Auto">
+            <Grid Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Cards de Estatísticas -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <!-- Card 1: Veículos -->
+                    <Border Style="{StaticResource ModernCard}" Width="200">
+                        <StackPanel>
+                            <TextBlock Text="🚘" FontSize="24" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Total de Veículos" 
+                                       FontSize="12" 
+                                       Foreground="#666" 
+                                       HorizontalAlignment="Center"
+                                       Margin="0,5,0,0"/>
+                            <TextBlock Text="42" 
+                                       FontSize="28" 
+                                       FontWeight="Bold" 
+                                       Foreground="#333"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card 2: Vendas -->
+                    <Border Style="{StaticResource ModernCard}" Width="200">
+                        <StackPanel>
+                            <TextBlock Text="💰" FontSize="24" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Vendas do Mês" 
+                                       FontSize="12" 
+                                       Foreground="#666" 
+                                       HorizontalAlignment="Center"
+                                       Margin="0,5,0,0"/>
+                            <TextBlock Text="R$ 128.500" 
+                                       FontSize="22" 
+                                       FontWeight="Bold" 
+                                       Foreground="#333"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card 3: Clientes -->
+                    <Border Style="{StaticResource ModernCard}" Width="200">
+                        <StackPanel>
+                            <TextBlock Text="👥" FontSize="24" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Clientes Ativos" 
+                                       FontSize="12" 
+                                       Foreground="#666" 
+                                       HorizontalAlignment="Center"
+                                       Margin="0,5,0,0"/>
+                            <TextBlock Text="156" 
+                                       FontSize="28" 
+                                       FontWeight="Bold" 
+                                       Foreground="#333"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card 4: Agendamentos -->
+                    <Border Style="{StaticResource ModernCard}" Width="200">
+                        <StackPanel>
+                            <TextBlock Text="📅" FontSize="24" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Agendamentos" 
+                                       FontSize="12" 
+                                       Foreground="#666" 
+                                       HorizontalAlignment="Center"
+                                       Margin="0,5,0,0"/>
+                            <TextBlock Text="8" 
+                                       FontSize="28" 
+                                       FontWeight="Bold" 
+                                       Foreground="#333"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Menu de Navegação -->
+                <Grid Grid.Row="1" Margin="0,30,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Coluna Esquerda - Operações -->
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                        <TextBlock Text="Operações Principais" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Margin="10,0,10,15"
+                                   Foreground="#333"/>
+
+                        <!-- BOTÕES EM ORDEM LÓGICA -->
+                        <Button Content="🚗 Veículos Disponíveis" 
+                                Style="{StaticResource DashboardButton}"
+                                Height="50"
+                                Margin="10,5"
+                                Click="BtnVeiculosDisponiveis_Click"/>
+
+                        <Button Content="📋 Cadastrar Veículo" 
+                                Style="{StaticResource DashboardButton}"
+                                Height="50"
+                                Margin="10,5"
+                                Click="BtnCadastrarVeiculo_Click"/>
+
+                        <Button Content="👥 Gerenciar Clientes" 
+                                Style="{StaticResource DashboardButton}"
+                                Height="50"
+                                Margin="10,5"
+                                Click="BtnGerenciarClientes_Click"/>
+
+                        <Button Content="💰 Registrar Venda" 
+                                Style="{StaticResource DashboardButton}"
+                                Height="50"
+                                Margin="10,5"
+                                Click="BtnRegistrarVenda_Click"/>
+
+                        <Button Content="📊 Relatórios" 
+                                Style="{StaticResource DashboardButton}"
+                                Height="50"
+                                Margin="10,5"
+                                Click="BtnRelatorios_Click"/>
+                    </StackPanel>
+
+                    <!-- Coluna Direita - Informações -->
+                    <Border Grid.Column="1" Style="{StaticResource ModernCard}" Margin="10,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="📈 Atividade Recente" 
+                                       FontSize="16" 
+                                       FontWeight="Bold" 
+                                       Margin="0,0,0,15"
+                                       Foreground="#333"/>
+
+                            <!-- Lista de atividades -->
+                            <StackPanel>
+                                <Border Background="#F8F9FA" Padding="10" Margin="0,0,0,8">
+                                    <TextBlock Text="• Novo veículo cadastrado: BMW X1" 
+                                               FontSize="12"
+                                               Foreground="#666"/>
+                                </Border>
+
+                                <Border Background="#F8F9FA" Padding="10" Margin="0,0,0,8">
+                                    <TextBlock Text="• Venda realizada: Honda Civic 2023" 
+                                               FontSize="12"
+                                               Foreground="#666"/>
+                                </Border>
+
+                                <Border Background="#F8F9FA" Padding="10" Margin="0,0,0,8">
+                                    <TextBlock Text="• Cliente cadastrado: João Silva" 
+                                               FontSize="12"
+                                               Foreground="#666"/>
+                                </Border>
+
+                                <Border Background="#F8F9FA" Padding="10" Margin="0,0,0,8">
+                                    <TextBlock Text="• Agendamento: Test drive - 15:00" 
+                                               FontSize="12"
+                                               Foreground="#666"/>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Mensagem de boas-vindas -->
+                            <Border Background="{StaticResource PrimaryGradient}" 
+                                    Padding="15" 
+                                    Margin="0,20,0,0">
+                                <TextBlock Text="Bem-vindo ao Sistema CarLuxGalera! 🎉" 
+                                           FontSize="14" 
+                                           FontWeight="SemiBold" 
+                                           Foreground="White"
+                                           TextAlignment="Center"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Window>

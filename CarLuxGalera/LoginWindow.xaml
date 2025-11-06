@@ -1,0 +1,287 @@
+﻿<Window x:Class="CarLuxGalera.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CarLuxGalera - Login" 
+        Height="700" 
+        Width="1000"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        Background="Transparent">
+
+    <Window.Resources>
+        <!-- Gradiente personalizado -->
+        <LinearGradientBrush x:Key="PrimaryGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#667eea" Offset="0"/>
+            <GradientStop Color="#764ba2" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="ButtonGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#4facfe" Offset="0"/>
+            <GradientStop Color="#00f2fe" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Estilo simplificado para TextBox -->
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#1AFFFFFF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#3FFFFFFF"/>
+            <Setter Property="BorderThickness" Value="0,0,0,2"/>
+            <Setter Property="Padding" Value="10,15"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="CaretBrush" Value="White"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Estilo simplificado para Button -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource ButtonGradient}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="30,15"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="25">
+                            <ContentPresenter x:Name="contentPresenter" 
+                                              Content="{TemplateBinding Content}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <!-- Background com gradiente -->
+        <Border Background="{StaticResource PrimaryGradient}"/>
+
+        <!-- Efeitos de partículas no background -->
+        <Canvas>
+            <Ellipse Canvas.Left="100" Canvas.Top="150" Width="4" Height="4" Fill="#FFFFFF" Opacity="0.6"/>
+            <Ellipse Canvas.Left="850" Canvas.Top="80" Width="6" Height="6" Fill="#FFFFFF" Opacity="0.4"/>
+            <Ellipse Canvas.Left="700" Canvas.Top="400" Width="3" Height="3" Fill="#FFFFFF" Opacity="0.7"/>
+            <Ellipse Canvas.Left="200" Canvas.Top="500" Width="5" Height="5" Fill="#FFFFFF" Opacity="0.5"/>
+            <Ellipse Canvas.Left="900" Canvas.Top="600" Width="4" Height="4" Fill="#FFFFFF" Opacity="0.6"/>
+        </Canvas>
+
+        <!-- Container principal -->
+        <Border Width="900" Height="550" CornerRadius="20" Background="#1A000000" 
+                BorderBrush="#30FFFFFF" BorderThickness="1">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Lado esquerdo - Apresentação -->
+                <Border Grid.Column="0" Background="Transparent" CornerRadius="20,0,0,20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Logo e título -->
+                        <StackPanel Grid.Row="0" Margin="40,40,40,20" HorizontalAlignment="Left">
+                            <TextBlock Text="🚗" FontSize="40" Margin="0,0,0,10"/>
+                            <TextBlock Text="CarLuxGalera" 
+                                       FontSize="28" 
+                                       FontWeight="Bold" 
+                                       Foreground="White"
+                                       Margin="0,0,0,5"/>
+                            <TextBlock Text="Sua Jornada Começa Aqui" 
+                                       FontSize="14" 
+                                       Foreground="#CCFFFFFF"
+                                       FontWeight="SemiBold"/>
+                        </StackPanel>
+
+                        <!-- Imagem decorativa -->
+                        <Viewbox Grid.Row="1" Stretch="Uniform" Margin="40,0,40,40">
+                            <Canvas Width="200" Height="200">
+                                <!-- Ícone de carro estilizado -->
+                                <Path Data="M50,120 L150,120 L160,100 L140,80 L60,80 L40,100 Z" 
+                                      Fill="#4FFFFFFF" Stroke="#80FFFFFF" StrokeThickness="2"/>
+                                <Ellipse Canvas.Left="60" Canvas.Top="110" Width="20" Height="20" 
+                                         Fill="#2FFFFFFF" Stroke="#80FFFFFF" StrokeThickness="1"/>
+                                <Ellipse Canvas.Left="120" Canvas.Top="110" Width="20" Height="20" 
+                                         Fill="#2FFFFFFF" Stroke="#80FFFFFF" StrokeThickness="1"/>
+                            </Canvas>
+                        </Viewbox>
+
+                        <!-- Rodapé esquerdo -->
+                        <StackPanel Grid.Row="2" Margin="40,20,40,40">
+                            <TextBlock Text="Experiência Premium" 
+                                       FontSize="12" 
+                                       Foreground="#CCFFFFFF" 
+                                       Margin="0,0,0,5"/>
+                            <TextBlock Text="Fácil e Intuitivo" 
+                                       FontSize="12" 
+                                       Foreground="#CCFFFFFF" 
+                                       Margin="0,0,0,5"/>
+                            <TextBlock Text="Seguro e Confiável" 
+                                       FontSize="12" 
+                                       Foreground="#CCFFFFFF"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Divisor -->
+                <Border Grid.Column="1" Width="1" Background="#30FFFFFF" Margin="0,20"/>
+
+                <!-- Lado direito - Formulário de Login -->
+                <Border Grid.Column="2" Background="Transparent" CornerRadius="0,20,20,0">
+                    <Grid Margin="40">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Cabeçalho direito -->
+                        <StackPanel Grid.Row="0" Margin="0,0,0,30">
+                            <TextBlock Text="Bem-vindo de Volta!" 
+                                       FontSize="24" 
+                                       FontWeight="Bold" 
+                                       Foreground="White"
+                                       Margin="0,0,0,5"/>
+                            <TextBlock Text="Entre na sua conta para continuar" 
+                                       FontSize="14" 
+                                       Foreground="#CCFFFFFF"/>
+                        </StackPanel>
+
+                        <!-- Formulário -->
+                        <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                            <!-- Campo Usuário -->
+                            <StackPanel Margin="0,0,0,25">
+                                <TextBlock Text="Usuário" 
+                                           FontSize="12" 
+                                           FontWeight="SemiBold" 
+                                           Foreground="#CCFFFFFF" 
+                                           Margin="0,0,0,5"/>
+                                <TextBox x:Name="txtUsername" 
+                                         Style="{StaticResource ModernTextBox}"
+                                         Height="45"/>
+                            </StackPanel>
+
+                            <!-- Campo Senha -->
+                            <StackPanel Margin="0,0,0,30">
+                                <TextBlock Text="Senha" 
+                                           FontSize="12" 
+                                           FontWeight="SemiBold" 
+                                           Foreground="#CCFFFFFF" 
+                                           Margin="0,0,0,5"/>
+                                <PasswordBox x:Name="txtPassword" 
+                                             Background="#1AFFFFFF"
+                                             Foreground="White"
+                                             BorderBrush="#3FFFFFFF"
+                                             BorderThickness="0,0,0,2"
+                                             Padding="10,15"
+                                             FontSize="14"
+                                             Height="45"
+                                             VerticalContentAlignment="Center"/>
+                            </StackPanel>
+
+                            <!-- Lembrar de mim e Esqueci a senha -->
+                            <Grid Margin="0,0,0,30">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <CheckBox x:Name="chkRemember" 
+                                          Grid.Column="0"
+                                          Content="Lembrar de mim"
+                                          Foreground="#CCFFFFFF"
+                                          FontSize="12"/>
+
+                                <TextBlock Grid.Column="1" 
+                                           Text="Esqueci a senha" 
+                                           HorizontalAlignment="Right"
+                                           Foreground="#4facfe"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"
+                                           Cursor="Hand"/>
+                            </Grid>
+
+                            <!-- Botão de Login -->
+                            <Button x:Name="btnLogin" 
+                                    Content="Entrar no Sistema" 
+                                    Style="{StaticResource ModernButton}"
+                                    Height="50"
+                                    Click="BtnLogin_Click"/>
+                        </StackPanel>
+
+                        <!-- Rodapé direito -->
+                        <StackPanel Grid.Row="2" HorizontalAlignment="Center" Margin="0,30,0,0">
+                            <TextBlock Text="Dica: Use 'administrador' para acessar o sistema" 
+                                       FontSize="11" 
+                                       Foreground="#80FFFFFF" 
+                                       FontStyle="Italic"
+                                       TextAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Botão Fechar -->
+        <Button x:Name="btnClose" 
+                Content="X" 
+                Width="30" 
+                Height="30" 
+                HorizontalAlignment="Right" 
+                VerticalAlignment="Top"
+                Margin="0,20,20,0"
+                Background="Transparent"
+                Foreground="White"
+                BorderThickness="0"
+                FontSize="12"
+                FontWeight="Bold"
+                Click="BtnClose_Click">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="border" 
+                                        Background="{TemplateBinding Background}"
+                                        CornerRadius="15"
+                                        BorderBrush="#40FFFFFF"
+                                        BorderThickness="1">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#20FF4444"/>
+                            <Setter Property="Foreground" Value="#FF4444"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
+    </Grid>
+</Window>

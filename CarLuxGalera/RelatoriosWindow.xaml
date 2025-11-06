@@ -1,0 +1,316 @@
+﻿<Window x:Class="CarLuxGalera.RelatoriosWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CarLuxGalera - Relatórios" 
+        Height="700" 
+        Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <LinearGradientBrush x:Key="PrimaryGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#667eea" Offset="0"/>
+            <GradientStop Color="#764ba2" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="SuccessGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#28a745" Offset="0"/>
+            <GradientStop Color="#20c997" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="WarningGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#ffc107" Offset="0"/>
+            <GradientStop Color="#fd7e14" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="DangerGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#dc3545" Offset="0"/>
+            <GradientStop Color="#c82333" Offset="1"/>
+        </LinearGradientBrush>
+
+        <Style x:Key="ModernCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="10" Opacity="0.1" ShadowDepth="2"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryGradient}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+                            <ContentPresenter x:Name="contentPresenter" 
+                                              Content="{TemplateBinding Content}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="StatusCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Width" Value="140"/>
+            <Setter Property="Height" Value="80"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Border Background="{StaticResource PrimaryGradient}" 
+                Height="80" 
+                VerticalAlignment="Top">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="25,0">
+                    <TextBlock Text="📊" FontSize="24" Margin="0,0,12,0"/>
+                    <TextBlock Text="CarLuxGalera - Relatórios Detalhados" 
+                               FontSize="18" 
+                               FontWeight="Bold" 
+                               Foreground="White"/>
+                </StackPanel>
+
+                <TextBlock Grid.Column="1" 
+                           x:Name="txtDataAtual"
+                           Text=""
+                           FontSize="12" 
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,25,0">
+                    <Button Content="🔄 Atualizar" 
+                            Style="{StaticResource ActionButton}"
+                            Margin="0,0,15,0"
+                            Click="BtnAtualizar_Click"/>
+                    <Button Content="📤 Exportar" 
+                            Style="{StaticResource ActionButton}"
+                            Margin="0,0,15,0"
+                            Click="BtnExportar_Click"/>
+                    <Button Content="🏠 Voltar" 
+                            Style="{StaticResource ActionButton}"
+                            Click="BtnVoltar_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TabControl Margin="20,90,20,20">
+            <TabItem Header="📈 Dashboard Geral">
+                <ScrollViewer>
+                    <StackPanel Margin="10">
+                        <!-- Cards de Estatísticas -->
+                        <WrapPanel Margin="0,0,0,20" HorizontalAlignment="Center">
+                            <!-- Veículos -->
+                            <Border Style="{StaticResource ModernCard}" Width="200" Height="120">
+                                <StackPanel>
+                                    <TextBlock Text="🚗" FontSize="24" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Total de Veículos" FontSize="11" Foreground="#666" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="txtTotalVeiculos" Text="0" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="txtVeiculosStatus" Text="Carregando..." FontSize="10" Foreground="#666" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Vendas Mês -->
+                            <Border Style="{StaticResource ModernCard}" Width="200" Height="120">
+                                <StackPanel>
+                                    <TextBlock Text="💰" FontSize="24" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Vendas Este Mês" FontSize="11" Foreground="#666" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="txtVendasMes" Text="R$ 0" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="txtVendasCount" Text="0 vendas" FontSize="10" Foreground="#666" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Clientes -->
+                            <Border Style="{StaticResource ModernCard}" Width="200" Height="120">
+                                <StackPanel>
+                                    <TextBlock Text="👥" FontSize="24" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Total de Clientes" FontSize="11" Foreground="#666" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="txtTotalClientes" Text="0" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Clientes ativos" FontSize="10" Foreground="#666" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Total Vendas -->
+                            <Border Style="{StaticResource ModernCard}" Width="200" Height="120">
+                                <StackPanel>
+                                    <TextBlock Text="📦" FontSize="24" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Vendas Realizadas" FontSize="11" Foreground="#666" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="txtTotalVendas" Text="0" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Total histórico" FontSize="10" Foreground="#666" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+
+                        <!-- Estatísticas de Veículos por Status -->
+                        <TextBlock Text="🚗 Estatísticas de Veículos por Status" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Margin="0,0,0,15"/>
+
+                        <WrapPanel x:Name="panelStatusVeiculos" Margin="0,0,0,20" HorizontalAlignment="Center">
+                            <!-- Será preenchido dinamicamente -->
+                        </WrapPanel>
+
+                        <!-- Últimas Vendas -->
+                        <TextBlock Text="💰 Últimas Vendas (10 mais recentes)" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Margin="0,0,0,10"/>
+                        <DataGrid x:Name="gridUltimasVendas" 
+                                  Height="200"
+                                  AutoGenerateColumns="False"
+                                  Background="White">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Data" Binding="{Binding DataVenda, StringFormat=dd/MM/yyyy HH:mm}" Width="120"/>
+                                <DataGridTextColumn Header="Veículo" Binding="{Binding Veiculo}" Width="150"/>
+                                <DataGridTextColumn Header="Cliente" Binding="{Binding Cliente}" Width="150"/>
+                                <DataGridTextColumn Header="Valor" Binding="{Binding ValorVenda, StringFormat=C}" Width="100"/>
+                                <DataGridTextColumn Header="Pagamento" Binding="{Binding FormaPagamento}" Width="120"/>
+                                <DataGridTextColumn Header="Vendedor" Binding="{Binding Vendedor}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="💰 Vendas Detalhadas">
+                <DataGrid x:Name="gridTodasVendas" 
+                          AutoGenerateColumns="False"
+                          Background="White">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                        <DataGridTextColumn Header="Data" Binding="{Binding DataVenda, StringFormat=dd/MM/yyyy HH:mm}" Width="120"/>
+                        <DataGridTextColumn Header="Veículo" Binding="{Binding Veiculo}" Width="150"/>
+                        <DataGridTextColumn Header="Cliente" Binding="{Binding Cliente}" Width="150"/>
+                        <DataGridTextColumn Header="Valor" Binding="{Binding ValorVenda, StringFormat=C}" Width="100"/>
+                        <DataGridTextColumn Header="Pagamento" Binding="{Binding FormaPagamento}" Width="120"/>
+                        <DataGridTextColumn Header="Vendedor" Binding="{Binding Vendedor}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="📊 Análise Financeira">
+                <ScrollViewer>
+                    <StackPanel Margin="10">
+                        <TextBlock Text="💵 Resumo Financeiro" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Margin="0,0,0,15"/>
+
+                        <WrapPanel Margin="0,0,0,20" HorizontalAlignment="Center">
+                            <Border Style="{StaticResource ModernCard}" Width="220" Height="100">
+                                <StackPanel>
+                                    <TextBlock Text="💰" FontSize="20" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Faturamento Total" FontSize="11" Foreground="#666" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="txtFaturamentoTotal" Text="R$ 0,00" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource ModernCard}" Width="220" Height="100">
+                                <StackPanel>
+                                    <TextBlock Text="📈" FontSize="20" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Ticket Médio" FontSize="11" Foreground="#666" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="txtTicketMedio" Text="R$ 0,00" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource ModernCard}" Width="220" Height="100">
+                                <StackPanel>
+                                    <TextBlock Text="🎯" FontSize="20" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Melhor Venda" FontSize="11" Foreground="#666" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="txtMelhorVenda" Text="R$ 0,00" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+
+                        <TextBlock Text="📋 Formas de Pagamento" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Margin="0,0,0,10"/>
+                        <DataGrid x:Name="gridFormasPagamento" 
+                                  Height="150"
+                                  AutoGenerateColumns="False"
+                                  Background="White">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Forma de Pagamento" Binding="{Binding FormaPagamento}" Width="200"/>
+                                <DataGridTextColumn Header="Quantidade" Binding="{Binding Quantidade}" Width="100"/>
+                                <DataGridTextColumn Header="Valor Total" Binding="{Binding ValorTotal, StringFormat=C}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="🚗 Inventário">
+                <ScrollViewer>
+                    <StackPanel Margin="10">
+                        <TextBlock Text="📋 Status do Inventário" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Margin="0,0,0,15"/>
+
+                        <DataGrid x:Name="gridInventario" 
+                                  Height="300"
+                                  AutoGenerateColumns="False"
+                                  Background="White">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Marca" Binding="{Binding Marca}" Width="120"/>
+                                <DataGridTextColumn Header="Modelo" Binding="{Binding Modelo}" Width="150"/>
+                                <DataGridTextColumn Header="Ano" Binding="{Binding Ano}" Width="80"/>
+                                <DataGridTextColumn Header="Cor" Binding="{Binding Cor}" Width="100"/>
+                                <DataGridTextColumn Header="Preço" Binding="{Binding PrecoVenda, StringFormat=C}" Width="100"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
+                                <DataGridTextColumn Header="Dias no Estoque" Binding="{Binding DiasEstoque}" Width="100"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <TextBlock Text="📊 Resumo por Marca" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Margin="0,20,0,10"/>
+                        <DataGrid x:Name="gridResumoMarca" 
+                                  Height="150"
+                                  AutoGenerateColumns="False"
+                                  Background="White">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Marca" Binding="{Binding Marca}" Width="150"/>
+                                <DataGridTextColumn Header="Quantidade" Binding="{Binding Quantidade}" Width="100"/>
+                                <DataGridTextColumn Header="Valor Total" Binding="{Binding ValorTotal, StringFormat=C}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
